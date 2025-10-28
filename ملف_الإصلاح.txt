@@ -6,7 +6,14 @@
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ❌ عند إضافة توقع في مباراة، كان يتغير في كل المباريات
 ❌ عند تحديث نتيجة مباراة، كانت تتغير في كل المباريات
-
+# أولاً، أنشئ repository على GitHub
+# ثم اربطه بمشروعك:
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/amjjjad120/football.git
+git push -u origin main
 الحل المنفذ:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ✓ تم إضافة معرف فريد (data-match-id) لكل مباراة من 1-12
