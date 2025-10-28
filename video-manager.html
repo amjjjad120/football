@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الفيديوهات - دوري الشهداء</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" onerror="console.log('Font loading failed, using fallback')">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .video-manager {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .add-video-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .video-preview {
+            width: 100%;
+            height: 200px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .video-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .video-info p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .video-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .status-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .match-selector {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .match-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .match-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .match-item.selected {
+            background: #e3f2fd;
+            border-left: 4px solid #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-manager">
+        <div class="header">
+            <h1><i class="fas fa-video"></i> إدارة الفيديوهات</h1>
+            <p>إضافة وإدارة فيديوهات المباريات</p>
+        </div>
+
+        <div class="add-video-section">
+            <h2><i class="fas fa-plus-circle"></i> إضافة فيديو جديد</h2>
+            
+            <div class="match-selector">
+                <h3>اختر المباراة:</h3>
+                <div id="matches-list"></div>
+            </div>
+            
+            <div id="selected-match" style="display: none;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عنوان الفيديو:</label>
+                        <input type="text" id="video-title" placeholder="مثال: أهداف المباراة">
+                    </div>
+                    <div class="form-group">
+                        <label>رابط الفيديو:</label>
+                        <input type="text" id="video-url" placeholder="https://youtu.be/example">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>وصف الفيديو (اختياري):</label>
+                    <textarea id="video-description" rows="3" placeholder="وصف مختصر للفيديو"></textarea>
+                </div>
+                
+                <button class="btn" onclick="addVideo()">
+                    <i class="fas fa-plus"></i> إضافة الفيديو
+                </button>
+            </div>
+            
+            <div id="status-message"></div>
+        </div>
+
+        <div class="videos-section">
+            <h2><i class="fas fa-list"></i> الفيديوهات المضافة</h2>
+            <div id="videos-grid" class="videos-grid"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let selectedMatchId = null;
+        let allMatches = [];
+        let allVideos = [];
+
+        // Load matches
+        async function loadMatches() {
+            try {
+                const response = await fetch(`${API_BASE}/matches`);
+                allMatches = await response.json();
+                
+                const container = document.getElementById('matches-list');
+                container.innerHTML = '';
+                
+                allMatches.forEach(match => {
+                    const matchDiv = document.createElement('div');
+                    matchDiv.className = 'match-item';
+                    matchDiv.innerHTML = `
+                        <div>
+                            <strong>${match.team1_name} VS ${match.team2_name}</strong>
+                            <br>
+                            <small>${match.match_date} - الجولة ${match.round_number}</small>
+                        </div>
+                        <div>
+                            <span class="status-badge ${getStatusClass(match.status)}">
+                                ${getStatusText(match.status)}
+                            </span>
+                        </div>
+                    `;
+                    
+                    matchDiv.onclick = () => selectMatch(match.id, matchDiv);
+                    container.appendChild(matchDiv);
+                });
+            } catch (error) {
+                console.error('Error loading matches:', error);
+                showMessage('خطأ في تحميل المباريات', 'error');
+            }
+        }
+
+        // Select match
+        function selectMatch(matchId, element) {
+            // Remove previous selection
+            document.querySelectorAll('.match-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selection to clicked item
+            element.classList.add('selected');
+            selectedMatchId = matchId;
+            
+            // Show video form
+            document.getElementById('selected-match').style.display = 'block';
+            
+            // Load videos for this match
+            loadVideosForMatch(matchId);
+        }
+
+        // Add video
+        async function addVideo() {
+            if (!selectedMatchId) {
+                showMessage('يرجى اختيار المباراة أولاً', 'error');
+                return;
+            }
+            
+            const title = document.getElementById('video-title').value;
+            const url = document.getElementById('video-url').value;
+            const description = document.getElementById('video-description').value;
+            
+            if (!url) {
+                showMessage('يرجى إدخال رابط الفيديو', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/videos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        match_id: selectedMatchId,
+                        title: title || 'فيديو المباراة',
+                        video_url: url
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showMessage('تم إضافة الفيديو بنجاح!', 'success');
+                    document.getElementById('video-title').value = '';
+                    document.getElementById('video-url').value = '';
+                    document.getElementById('video-description').value = '';
+                    loadVideosForMatch(selectedMatchId);
+                    loadAllVideos();
+                } else {
+                    showMessage(`فشل إضافة الفيديو: ${data.error || 'خطأ غير معروف'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error adding video:', error);
+                showMessage('خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // Load videos for specific match
+        async function loadVideosForMatch(matchId) {
+            try {
+                const response = await fetch(`${API_BASE}/videos?match_id=${matchId}`);
+                const videos = await response.json();
+                
+                const selectedMatch = allMatches.find(m => m.id == matchId);
+                if (selectedMatch) {
+                    console.log(`Videos for ${selectedMatch.team1_name} VS ${selectedMatch.team2_name}:`, videos);
+                }
+            } catch (error) {
+                console.error('Error loading videos for match:', error);
+            }
+        }
+
+        // Load all videos
+        async function loadAllVideos() {
+            try {
+                const response = await fetch(`${API_BASE}/videos`);
+                allVideos = await response.json();
+                
+                const container = document.getElementById('videos-grid');
+                container.innerHTML = '';
+                
+                if (allVideos.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1/-1;">لا توجد فيديوهات مضافة بعد</p>';
+                    return;
+                }
+                
+                allVideos.forEach(video => {
+                    const match = allMatches.find(m => m.id == video.match_id);
+                    const videoCard = document.createElement('div');
+                    videoCard.className = 'video-card';
+                    
+                    videoCard.innerHTML = `
+                        <div class="video-preview">
+                            ${getEmbedHtml(video.video_url)}
+                        </div>
+                        <div class="video-info">
+                            <h3>${video.title || 'فيديو المباراة'}</h3>
+                            <p><strong>المباراة:</strong> ${match ? `${match.team1_name} VS ${match.team2_name}` : 'غير معروف'}</p>
+                            <p><strong>التاريخ:</strong> ${video.created_at}</p>
+                            <p><strong>الرابط:</strong> <a href="${video.video_url}" target="_blank">${video.video_url}</a></p>
+                        </div>
+                        <div class="video-actions">
+                            <button class="btn btn-danger" onclick="deleteVideo(${video.id})">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    `;
+                    
+                    container.appendChild(videoCard);
+                });
+            } catch (error) {
+                console.error('Error loading videos:', error);
+                showMessage('خطأ في تحميل الفيديوهات', 'error');
+            }
+        }
+
+        // Delete video
+        async function deleteVideo(videoId) {
+            if (!confirm('هل أنت متأكد من حذف هذا الفيديو؟')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/videos/${videoId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showMessage('تم حذف الفيديو بنجاح', 'success');
+                    loadAllVideos();
+                    if (selectedMatchId) {
+                        loadVideosForMatch(selectedMatchId);
+                    }
+                } else {
+                    showMessage(`فشل حذف الفيديو: ${data.error || 'خطأ غير معروف'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting video:', error);
+                showMessage('خطأ في حذف الفيديو', 'error');
+            }
+        }
+
+        // Get embed HTML
+        function getEmbedHtml(url) {
+            try {
+                const cleaned = url.trim().replace(/^@+/, '');
+                const u = new URL(cleaned);
+                
+                // YouTube
+                if (u.hostname.includes('youtube.com')) {
+                    let id = u.searchParams.get('v');
+                    if (!id && u.pathname.includes('/shorts/')) {
+                        id = u.pathname.split('/').pop();
+                    }
+                    if (id) {
+                        return `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+                    }
+                }
+                
+                if (u.hostname.includes('youtu.be')) {
+                    const id = u.pathname.replace('/', '').split('?')[0];
+                    if (id) {
+                        return `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${id}" frameborder="0" allowfullscreen></iframe>`;
+                    }
+                }
+                
+                // Vimeo
+                if (u.hostname.includes('vimeo.com')) {
+                    const id = u.pathname.split('/').pop();
+                    if (id) {
+                        return `<iframe width="100%" height="100%" src="https://player.vimeo.com/video/${id}" frameborder="0" allowfullscreen></iframe>`;
+                    }
+                }
+                
+                // Direct video
+                if (/(\.mp4|\.webm|\.ogg)$/i.test(cleaned)) {
+                    return `<video controls style="width:100%;height:100%;"><source src="${cleaned}"></video>`;
+                }
+            } catch (e) {
+                console.error('Error parsing video URL:', e);
+            }
+            
+            return `<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666;">
+                <i class="fas fa-video" style="font-size: 48px;"></i>
+            </div>`;
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const statusDiv = document.getElementById('status-message');
+            statusDiv.innerHTML = `<div class="status-message status-${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Helper functions
+        function getStatusClass(status) {
+            const statusMap = {
+                'upcoming': 'status-upcoming',
+                'live': 'status-live',
+                'completed': 'status-completed'
+            };
+            return statusMap[status] || 'status-upcoming';
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'upcoming': 'قادمة',
+                'live': 'جارية',
+                'completed': 'مكتملة'
+            };
+            return statusMap[status] || 'غير محدد';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMatches();
+            loadAllVideos();
+        });
+    </script>
+</body>
+</html>

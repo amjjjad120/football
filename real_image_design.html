@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصميم متكامل مع الصورة الحقيقية - دوري الشهداء</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .design-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .design-title {
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .integrated-design {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .military-photos {
+            position: absolute;
+            top: 150px;
+            left: 50px;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .military-photo {
+            position: relative;
+            width: 180px;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 4px solid #DC143C;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+        
+        .military-photo:hover {
+            transform: scale(1.05);
+        }
+        
+        .military-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.9) contrast(1.1);
+        }
+        
+        .photo-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .logo-section {
+            position: absolute;
+            top: 200px;
+            right: 150px;
+            width: 200px;
+            height: 200px;
+        }
+        
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 6px solid white;
+        }
+        
+        .trophy-icon {
+            font-size: 60px;
+            color: #FF8C00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title-section {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+        }
+        
+        .main-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .sub-title {
+            font-size: 24px;
+            opacity: 0.9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .bottom-text {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+        }
+        
+        .bottom-text h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .bottom-text p {
+            font-size: 18px;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .decorative-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            color: #FFD700;
+            font-size: 20px;
+            animation: twinkle 2s infinite;
+        }
+        
+        .star:nth-child(1) { top: 80px; left: 50px; }
+        .star:nth-child(2) { top: 120px; right: 80px; }
+        .star:nth-child(3) { top: 300px; left: 30px; }
+        .star:nth-child(4) { top: 400px; right: 50px; }
+        .star:nth-child(5) { bottom: 100px; left: 80px; }
+        .star:nth-child(6) { bottom: 80px; right: 30px; }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .border-decoration {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        
+        .border-decoration::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- التصميم المتكامل مع الصورة الحقيقية -->
+    <div class="design-container">
+        <h2 class="design-title">التصميم المتكامل مع الصورة الحقيقية - دوري الشهداء</h2>
+        
+        <div class="integrated-design">
+            <!-- العناصر الزخرفية -->
+            <div class="decorative-elements">
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+            </div>
+            
+            <!-- الحدود الزخرفية -->
+            <div class="border-decoration"></div>
+            
+            <!-- العنوان الرئيسي -->
+            <div class="title-section">
+                <h1 class="main-title">دوري الشهداء</h1>
+                <p class="sub-title">بطولة كرة القدم الرائدة</p>
+            </div>
+            
+            <!-- الصور العسكرية -->
+            <div class="military-photos">
+                <div class="military-photo">
+                    <img src="Generated Image September 29, 2025 - 3_14AM.png" alt="الشهيد احمد صبري">
+                    <div class="photo-label">احمد صبري</div>
+                </div>
+                <div class="military-photo">
+                    <img src="IMG-20250929-WA0005.jpg" alt="الشهيد عبدالرحمن محمد مهيوب">
+                    <div class="photo-label">عبدالرحمن محمد مهيوب</div>
+                </div>
+            </div>
+            
+            <!-- الشعار -->
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <div class="trophy-icon">🏆</div>
+                </div>
+            </div>
+            
+            <!-- النص السفلي -->
+            <div class="bottom-text">
+                <h3>تكريم الشهداء من خلال الرياضة</h3>
+                <p>8 فرق تنافس على اللقب</p>
+            </div>
+        </div>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadIntegratedDesign()">تحميل التصميم المتكامل</button>
+    </div>
+
+    <!-- تصميم منفصل للصورة العسكرية -->
+    <div class="design-container">
+        <h2 class="design-title">تصميم الصورة العسكرية المنفصل</h2>
+        
+        <div style="position: relative; width: 500px; height: 600px; margin: 0 auto; background: linear-gradient(135deg, #2c3e50, #34495e); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+            <!-- الصور العسكرية -->
+            <div style="position: absolute; top: 50px; left: 50px; width: 180px; height: 220px; border-radius: 15px; overflow: hidden; border: 4px solid #DC143C; box-shadow: 0 15px 30px rgba(0,0,0,0.4);">
+                <img src="Generated Image September 29, 2025 - 3_14AM.png" 
+                     style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1);" 
+                     alt="الشهيد احمد صبري">
+            </div>
+            
+            <div style="position: absolute; top: 50px; right: 50px; width: 180px; height: 220px; border-radius: 15px; overflow: hidden; border: 4px solid #DC143C; box-shadow: 0 15px 30px rgba(0,0,0,0.4);">
+                <img src="IMG-20250929-WA0005.jpg" 
+                     style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.9) contrast(1.1);" 
+                     alt="الشهيد عبدالرحمن محمد مهيوب">
+            </div>
+            
+            <!-- النص -->
+            <div style="position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); text-align: center; color: white;">
+                <h3 style="font-size: 28px; margin-bottom: 10px; color: #DC143C; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">الشهيدان</h3>
+                <p style="font-size: 20px; margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">احمد صبري - عبدالرحمن محمد مهيوب</p>
+                <p style="font-size: 16px; margin: 5px 0 0 0; opacity: 0.8; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">دوري الشهداء</p>
+            </div>
+            
+            <!-- الزخارف -->
+            <div style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: #DC143C; font-size: 30px;">★</div>
+            <div style="position: absolute; bottom: 20px; left: 20px; color: #DC143C; font-size: 20px;">★</div>
+            <div style="position: absolute; bottom: 20px; right: 20px; color: #DC143C; font-size: 20px;">★</div>
+        </div>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadMilitaryDesign()">تحميل التصميم العسكري</button>
+    </div>
+
+    <script>
+        function downloadIntegratedDesign() {
+            // إنشاء canvas للتصميم المتكامل
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 1600;
+            canvas.height = 1200;
+            
+            // رسم الخلفية
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(0.5, '#764ba2');
+            gradient.addColorStop(1, '#f093fb');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // إضافة النص
+            ctx.fillStyle = '#FFD700';
+            ctx.font = 'bold 96px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('دوري الشهداء', canvas.width/2, 150);
+            
+            ctx.fillStyle = 'white';
+            ctx.font = '48px Arial';
+            ctx.fillText('بطولة كرة القدم الرائدة', canvas.width/2, 220);
+            
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 56px Arial';
+            ctx.fillText('تكريم الشهداء من خلال الرياضة', canvas.width/2, canvas.height - 100);
+            
+            ctx.fillStyle = 'white';
+            ctx.font = '36px Arial';
+            ctx.fillText('8 فرق تنافس على اللقب', canvas.width/2, canvas.height - 50);
+            
+            // تحميل الصورة
+            const img = new Image();
+            img.onload = function() {
+                // رسم الصورة العسكرية
+                ctx.drawImage(img, 200, 300, 400, 500);
+                
+                // رسم إطار للصورة
+                ctx.strokeStyle = '#DC143C';
+                ctx.lineWidth = 8;
+                ctx.strokeRect(200, 300, 400, 500);
+                
+                // رسم الشعار
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(canvas.width - 300, 400, 200, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.fillStyle = '#FF8C00';
+                ctx.font = '120px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('🏆', canvas.width - 300, 450);
+                
+                // حفظ الصورة
+                const link = document.createElement('a');
+                link.download = 'تصميم_متكامل_دوري_الشهداء_مع_الصورة_الحقيقية.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            };
+            img.src = 'Generated Image September 29, 2025 - 3_14AM.png';
+        }
+        
+        function downloadMilitaryDesign() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 800;
+            canvas.height = 1000;
+            
+            // رسم الخلفية
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#2c3e50');
+            gradient.addColorStop(1, '#34495e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            const img = new Image();
+            img.onload = function() {
+                // رسم الصورة
+                ctx.drawImage(img, 100, 100, 600, 800);
+                
+                // رسم إطار
+                ctx.strokeStyle = '#DC143C';
+                ctx.lineWidth = 8;
+                ctx.strokeRect(100, 100, 600, 800);
+                
+                // إضافة النص
+                ctx.fillStyle = '#DC143C';
+                ctx.font = 'bold 48px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('شهيد', canvas.width/2, 950);
+                
+                ctx.fillStyle = 'white';
+                ctx.font = '36px Arial';
+                ctx.fillText('دوري الشهداء', canvas.width/2, 980);
+                
+                // حفظ الصورة
+                const link = document.createElement('a');
+                link.download = 'تصميم_عسكري_دوري_الشهداء_مع_الصورة_الحقيقية.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            };
+            img.src = 'Generated Image September 29, 2025 - 3_14AM.png';
+        }
+    </script>
+</body>
+</html>

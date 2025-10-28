@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة خروج المغلوب - دوري الشهداء</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" onerror="console.log('Font loading failed, using fallback')">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .knockout-manager {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+        
+        .knockout-stage {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        
+        .stage-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .match-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .match-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .team {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .team-icon {
+            font-size: 24px;
+            color: #667eea;
+        }
+        
+        .team-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .vs {
+            font-weight: 700;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .match-info {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .match-date {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .match-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+        
+        .status-upcoming {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .status-live {
+            background: #ffebee;
+            color: #d32f2f;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-completed {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .match-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #74c0fc 0%, #339af0 100%);
+        }
+        
+        .edit-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .status-message {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="knockout-manager">
+        <div class="header">
+            <h1><i class="fas fa-trophy"></i> إدارة خروج المغلوب</h1>
+            <p>إدارة مباريات ربع النهائي، نصف النهائي، والنهائي</p>
+            <button class="btn btn-success" onclick="refreshKnockoutMatches()" style="margin-top: 15px;">
+                <i class="fas fa-sync-alt"></i> تحديث مباريات خروج المغلوب
+            </button>
+        </div>
+
+        <div id="knockout-stages"></div>
+        
+        <div id="status-message"></div>
+    </div>
+
+    <!-- Edit Match Modal -->
+    <div id="edit-modal" class="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تعديل فرق المباراة</h3>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            
+            <form id="edit-form">
+                <input type="hidden" id="edit-match-id">
+                
+                <div class="form-group">
+                    <label>الفريق الأول:</label>
+                    <select id="edit-team1" required>
+                        <option value="">اختر الفريق الأول</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>الفريق الثاني:</label>
+                    <select id="edit-team2" required>
+                        <option value="">اختر الفريق الثاني</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>حالة المباراة:</label>
+                    <select id="edit-status">
+                        <option value="upcoming">قادمة</option>
+                        <option value="live">جارية</option>
+                        <option value="completed">مكتملة</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>نتيجة الفريق الأول:</label>
+                    <input type="number" id="edit-score1" min="0" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label>نتيجة الفريق الثاني:</label>
+                    <input type="number" id="edit-score2" min="0" placeholder="0">
+                </div>
+                
+                <div class="form-group">
+                    <label>تاريخ المباراة:</label>
+                    <input type="date" id="edit-match-date" required>
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> حفظ التغييرات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let allTeams = [];
+        let knockoutMatches = [];
+
+        // Load teams
+        async function loadTeams() {
+            try {
+                const response = await fetch(`${API_BASE}/teams`);
+                allTeams = await response.json();
+                
+                // Populate team selects in modal
+                const team1Select = document.getElementById('edit-team1');
+                const team2Select = document.getElementById('edit-team2');
+                
+                team1Select.innerHTML = '<option value="">اختر الفريق الأول</option>';
+                team2Select.innerHTML = '<option value="">اختر الفريق الثاني</option>';
+                
+                allTeams.forEach(team => {
+                    const option1 = document.createElement('option');
+                    option1.value = team.id;
+                    option1.textContent = team.name;
+                    team1Select.appendChild(option1);
+                    
+                    const option2 = document.createElement('option');
+                    option2.value = team.id;
+                    option2.textContent = team.name;
+                    team2Select.appendChild(option2);
+                });
+            } catch (error) {
+                console.error('Error loading teams:', error);
+                showMessage('خطأ في تحميل الفرق', 'error');
+            }
+        }
+
+        // Load knockout matches
+        async function loadKnockoutMatches() {
+            try {
+                const response = await fetch(`${API_BASE}/knockout`);
+                knockoutMatches = await response.json();
+                
+                // Update knockout matches based on previous results
+                await updateKnockoutMatches();
+                
+                renderKnockoutStages();
+            } catch (error) {
+                console.error('Error loading knockout matches:', error);
+                showMessage('خطأ في تحميل مباريات خروج المغلوب', 'error');
+            }
+        }
+
+        // Update knockout matches based on previous round results
+        async function updateKnockoutMatches() {
+            try {
+                // Get all completed matches from previous rounds
+                const response = await fetch(`${API_BASE}/matches`);
+                const allMatches = await response.json();
+                
+                // Group matches by round
+                const matchesByRound = {};
+                allMatches.forEach(match => {
+                    if (!matchesByRound[match.round_number]) {
+                        matchesByRound[match.round_number] = [];
+                    }
+                    matchesByRound[match.round_number].push(match);
+                });
+                
+                // Update quarter-finals to semi-finals
+                if (matchesByRound[6]) {
+                    const quarterFinals = matchesByRound[6].filter(m => m.status === 'completed');
+                    if (quarterFinals.length >= 4) {
+                        // Update semi-finals
+                        const semiFinals = knockoutMatches.filter(m => m.round_number === 7);
+                        if (semiFinals.length >= 2) {
+                            // Determine winners from quarter-finals
+                            const winners = quarterFinals.map(match => {
+                                if (match.team1_score > match.team2_score) return match.team1_id;
+                                if (match.team2_score > match.team1_score) return match.team2_id;
+                                return null; // Draw - handle as needed
+                            }).filter(id => id !== null);
+                            
+                            if (winners.length >= 4) {
+                                // Update semi-final matches
+                                await updateMatchTeams(semiFinals[0].id, winners[0], winners[1]);
+                                await updateMatchTeams(semiFinals[1].id, winners[2], winners[3]);
+                            }
+                        }
+                    }
+                }
+                
+                // Update semi-finals to final
+                if (matchesByRound[7]) {
+                    const semiFinals = matchesByRound[7].filter(m => m.status === 'completed');
+                    if (semiFinals.length >= 2) {
+                        // Update final and third place
+                        const finals = knockoutMatches.filter(m => m.round_number === 9);
+                        const thirdPlace = knockoutMatches.filter(m => m.round_number === 8);
+                        
+                        if (finals.length > 0 && thirdPlace.length > 0) {
+                            // Determine winners and losers
+                            const finalists = [];
+                            const thirdPlaceTeams = [];
+                            
+                            semiFinals.forEach(match => {
+                                if (match.team1_score > match.team2_score) {
+                                    finalists.push(match.team1_id);
+                                    thirdPlaceTeams.push(match.team2_id);
+                                } else if (match.team2_score > match.team1_score) {
+                                    finalists.push(match.team2_id);
+                                    thirdPlaceTeams.push(match.team1_id);
+                                }
+                            });
+                            
+                            if (finalists.length >= 2) {
+                                await updateMatchTeams(finals[0].id, finalists[0], finalists[1]);
+                            }
+                            if (thirdPlaceTeams.length >= 2) {
+                                await updateMatchTeams(thirdPlace[0].id, thirdPlaceTeams[0], thirdPlaceTeams[1]);
+                            }
+                        }
+                    }
+                }
+                
+            } catch (error) {
+                console.error('Error updating knockout matches:', error);
+            }
+        }
+
+        // Helper function to update match teams
+        async function updateMatchTeams(matchId, team1Id, team2Id) {
+            try {
+                await fetch(`${API_BASE}/knockout/${matchId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        team1_id: team1Id,
+                        team2_id: team2Id
+                    })
+                });
+            } catch (error) {
+                console.error('Error updating match teams:', error);
+            }
+        }
+
+        // Refresh knockout matches manually
+        async function refreshKnockoutMatches() {
+            try {
+                showMessage('جاري تحديث مباريات خروج المغلوب...', 'loading');
+                
+                // Reload knockout matches
+                const response = await fetch(`${API_BASE}/knockout`);
+                knockoutMatches = await response.json();
+                
+                // Update based on previous results
+                await updateKnockoutMatches();
+                
+                // Reload to get updated data
+                const updatedResponse = await fetch(`${API_BASE}/knockout`);
+                knockoutMatches = await updatedResponse.json();
+                
+                // Re-render
+                renderKnockoutStages();
+                
+                showMessage('تم تحديث مباريات خروج المغلوب بنجاح!', 'success');
+            } catch (error) {
+                console.error('Error refreshing knockout matches:', error);
+                showMessage('خطأ في تحديث مباريات خروج المغلوب', 'error');
+            }
+        }
+
+        // Render knockout stages
+        function renderKnockoutStages() {
+            const container = document.getElementById('knockout-stages');
+            container.innerHTML = '';
+            
+            // Group matches by stage
+            const stages = {
+                'ربع النهائي': knockoutMatches.filter(m => m.round_number === 6),
+                'نصف النهائي': knockoutMatches.filter(m => m.round_number === 7),
+                'المركز الثالث': knockoutMatches.filter(m => m.round_number === 8),
+                'النهائي': knockoutMatches.filter(m => m.round_number === 9)
+            };
+            
+            Object.keys(stages).forEach(stageName => {
+                const matches = stages[stageName];
+                if (matches.length === 0) return;
+                
+                const stageDiv = document.createElement('div');
+                stageDiv.className = 'knockout-stage';
+                
+                stageDiv.innerHTML = `
+                    <div class="stage-title">${stageName}</div>
+                    <div class="matches-grid">
+                        ${matches.map(match => renderMatchCard(match)).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(stageDiv);
+            });
+        }
+
+        // Render match card
+        function renderMatchCard(match) {
+            const team1Name = match.team1_name || (match.team1_id === 0 ? 'TBD' : 'فريق غير محدد');
+            const team2Name = match.team2_name || (match.team2_id === 0 ? 'TBD' : 'فريق غير محدد');
+            const team1Icon = match.team1_icon || 'fas fa-question';
+            const team2Icon = match.team2_icon || 'fas fa-question';
+            
+            return `
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="team">
+                            <i class="${team1Icon} team-icon"></i>
+                            <span class="team-name">${team1Name}</span>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <i class="${team2Icon} team-icon"></i>
+                            <span class="team-name">${team2Name}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="match-info">
+                        <div class="match-date">${match.match_date}</div>
+                        <div class="match-status status-${match.status}">
+                            ${getStatusText(match.status)}
+                        </div>
+                        ${match.team1_score !== null && match.team2_score !== null ? 
+                            `<div style="margin-top: 10px; font-weight: 600; color: #333;">
+                                ${match.team1_score} - ${match.team2_score}
+                            </div>` : ''
+                        }
+                    </div>
+                    
+                    <div class="match-actions">
+                        <button class="btn" onclick="editMatch(${match.id})">
+                            <i class="fas fa-edit"></i> تعديل
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteMatch(${match.id})">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                        <button class="btn btn-success" onclick="viewMatchVideos(${match.id})">
+                            <i class="fas fa-video"></i> عرض الفيديو
+                        </button>
+                        <button class="btn btn-info" onclick="viewPredictions(${match.id})">
+                            <i class="fas fa-chart-bar"></i> عرض التوقعات
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Edit match
+        function editMatch(matchId) {
+            const match = knockoutMatches.find(m => m.id === matchId);
+            if (!match) return;
+            
+            document.getElementById('edit-match-id').value = matchId;
+            document.getElementById('edit-team1').value = match.team1_id || '';
+            document.getElementById('edit-team2').value = match.team2_id || '';
+            document.getElementById('edit-status').value = match.status;
+            document.getElementById('edit-score1').value = match.team1_score || '';
+            document.getElementById('edit-score2').value = match.team2_score || '';
+            document.getElementById('edit-match-date').value = match.match_date || '';
+            
+            document.getElementById('edit-modal').style.display = 'block';
+        }
+
+        // Close edit modal
+        function closeEditModal() {
+            document.getElementById('edit-modal').style.display = 'none';
+        }
+
+        // Update match
+        async function updateMatch(event) {
+            event.preventDefault();
+            
+            const matchId = document.getElementById('edit-match-id').value;
+            const team1Id = document.getElementById('edit-team1').value;
+            const team2Id = document.getElementById('edit-team2').value;
+            const status = document.getElementById('edit-status').value;
+            const score1 = document.getElementById('edit-score1').value;
+            const score2 = document.getElementById('edit-score2').value;
+            const matchDate = document.getElementById('edit-match-date').value;
+            
+            if (!team1Id || !team2Id) {
+                showMessage('يرجى اختيار الفريقين', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/knockout/${matchId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        team1_id: team1Id,
+                        team2_id: team2Id,
+                        status: status,
+                        team1_score: score1 ? parseInt(score1) : null,
+                        team2_score: score2 ? parseInt(score2) : null,
+                        match_date: matchDate
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showMessage('تم تحديث المباراة بنجاح!', 'success');
+                    closeEditModal();
+                    loadKnockoutMatches();
+                } else {
+                    showMessage(`فشل تحديث المباراة: ${data.error || 'خطأ غير معروف'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error updating match:', error);
+                showMessage('خطأ في تحديث المباراة', 'error');
+            }
+        }
+
+        // Delete match
+        async function deleteMatch(matchId) {
+            if (!confirm('هل أنت متأكد من حذف هذه المباراة؟')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/matches/${matchId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    showMessage('تم حذف المباراة بنجاح!', 'success');
+                    loadKnockoutMatches();
+                } else {
+                    showMessage(`فشل حذف المباراة: ${data.error || 'خطأ غير معروف'}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error deleting match:', error);
+                showMessage('خطأ في حذف المباراة', 'error');
+            }
+        }
+
+        // Show message
+        function showMessage(message, type) {
+            const statusDiv = document.getElementById('status-message');
+            statusDiv.innerHTML = `<div class="status-message ${type}">${message}</div>`;
+            
+            setTimeout(() => {
+                statusDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Helper functions
+        function getStatusText(status) {
+            const statusMap = {
+                'upcoming': 'قادمة',
+                'live': 'جارية',
+                'completed': 'مكتملة'
+            };
+            return statusMap[status] || 'غير محدد';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTeams();
+            loadKnockoutMatches();
+        });
+
+        // Form submit
+        document.getElementById('edit-form').addEventListener('submit', updateMatch);
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('edit-modal');
+            if (event.target === modal) {
+                closeEditModal();
+            }
+        }
+
+        // View videos for knockout matches
+        async function viewMatchVideos(matchId) {
+            try {
+                const response = await fetch(`${API_BASE}/videos?match_id=${matchId}`);
+                const videos = await response.json();
+                
+                const modal = document.createElement('div');
+                modal.className = 'edit-modal';
+                modal.style.display = 'block';
+                modal.innerHTML = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>فيديوهات المباراة</h3>
+                            <button class="close-btn" onclick="this.closest('.edit-modal').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            ${videos.length === 0 ? '<p>لا توجد فيديوهات لهذه المباراة</p>' : videos.map(v => `
+                                <div style="margin-bottom: 1rem; padding: 1rem; border: 1px solid #e9ecef; border-radius: 8px;">
+                                    <div style="font-weight:700; margin-bottom: .5rem;">${v.title || 'فيديو'}</div>
+                                    <a href="${v.video_url}" target="_blank" rel="noopener" style="color: #667eea; text-decoration: none;">
+                                        <i class="fas fa-external-link-alt"></i> فتح الفيديو
+                                    </a>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            } catch (error) {
+                console.error('Error viewing videos:', error);
+                showMessage('خطأ في عرض الفيديوهات', 'error');
+            }
+        }
+
+        // View predictions for knockout matches
+        async function viewPredictions(matchId) {
+            try {
+                const response = await fetch(`${API_BASE}/match-stats/${matchId}`);
+                const stats = await response.json();
+                
+                const modal = document.createElement('div');
+                modal.className = 'edit-modal';
+                modal.style.display = 'block';
+                modal.innerHTML = `
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>توقعات المباراة</h3>
+                            <button class="close-btn" onclick="this.closest('.edit-modal').remove()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div style="text-align: center; padding: 2rem;">
+                                <h4>إحصائيات التوقعات</h4>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                                    <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                        <div style="font-size: 2rem; font-weight: bold; color: #667eea;">${stats.total_predictions || 0}</div>
+                                        <div>إجمالي التوقعات</div>
+                                    </div>
+                                    ${stats.completed ? `
+                                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                            <div style="font-size: 2rem; font-weight: bold; color: #28a745;">${stats.correct_predictions || 0}</div>
+                                            <div>التوقعات الصحيحة</div>
+                                        </div>
+                                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                                            <div style="font-size: 2rem; font-weight: bold; color: #ffc107;">${stats.accuracy_rate || 0}%</div>
+                                            <div>معدل الدقة</div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                ${!stats.completed ? '<p style="margin-top: 1rem; color: #6c757d;">المباراة لم تنته بعد</p>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            } catch (error) {
+                console.error('Error viewing predictions:', error);
+                showMessage('خطأ في عرض التوقعات', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

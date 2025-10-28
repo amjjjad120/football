@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصميم احترافي - دوري الشهداء</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .image-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .image-title {
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- الصورة الأولى: شعار احترافي -->
+    <div class="image-container">
+        <h2 class="image-title">الشعار الاحترافي - دوري الشهداء</h2>
+        
+        <svg width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- التدرجات -->
+                <radialGradient id="mainBg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#764ba2;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+                </radialGradient>
+                
+                <linearGradient id="trophyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="flameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                    <stop offset="30%" style="stop-color:#FF8E53;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#FFD93D;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </linearGradient>
+                
+                <!-- الظلال -->
+                <filter id="dropShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="4" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.3"/>
+                </filter>
+                
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge> 
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            
+            <!-- الخلفية الرئيسية -->
+            <circle cx="250" cy="250" r="240" fill="url(#mainBg)" stroke="#fff" stroke-width="6"/>
+            
+            <!-- الدوائر الزخرفية -->
+            <circle cx="250" cy="250" r="200" fill="none" stroke="#fff" stroke-width="2" opacity="0.3"/>
+            <circle cx="250" cy="250" r="160" fill="none" stroke="#fff" stroke-width="1" opacity="0.2"/>
+            
+            <!-- الكأس الرئيسي -->
+            <g transform="translate(250, 250)">
+                <!-- قاعدة الكأس -->
+                <ellipse cx="0" cy="50" rx="35" ry="12" fill="url(#trophyGold)" opacity="0.9"/>
+                
+                <!-- جسم الكأس -->
+                <path d="M-30,30 Q-30,5 0,5 Q30,5 30,30 L25,45 Q25,50 20,50 L-20,50 Q-25,50 -25,45 Z" fill="url(#trophyGold)"/>
+                
+                <!-- مقابض الكأس -->
+                <path d="M30,25 Q45,15 45,30 Q45,45 30,40" fill="none" stroke="url(#trophyGold)" stroke-width="4"/>
+                <path d="M-30,25 Q-45,15 -45,30 Q-45,45 -30,40" fill="none" stroke="url(#trophyGold)" stroke-width="4"/>
+                
+                <!-- أعلى الكأس -->
+                <rect x="-25" y="-10" width="50" height="20" rx="10" fill="url(#trophyGold)"/>
+                
+                <!-- اللهب على الكأس -->
+                <g transform="translate(0, -25)">
+                    <path d="M-15,0 Q-20,-25 -10,-35 Q0,-40 10,-35 Q20,-25 15,0 Q10,8 0,0 Q-10,8 -15,0" fill="url(#flameGrad)" filter="url(#glow)"/>
+                </g>
+                
+                <!-- النجوم الذهبية -->
+                <g fill="#FFD700" opacity="0.9">
+                    <polygon points="0,-80 4,-70 -4,-70" />
+                    <polygon points="60,-60 64,-50 -56,-50" />
+                    <polygon points="-60,-60 -56,-50 -64,-50" />
+                    <polygon points="80,0 84,10 -76,10" />
+                    <polygon points="-80,0 -76,10 -84,10" />
+                    <polygon points="60,60 64,70 -56,70" />
+                    <polygon points="-60,60 -56,70 -64,70" />
+                    <polygon points="0,80 4,90 -4,90" />
+                </g>
+                
+                <!-- كرات صغيرة حول الكأس -->
+                <circle cx="0" cy="-60" r="8" fill="#fff" stroke="#333" stroke-width="1"/>
+                <circle cx="50" cy="-40" r="6" fill="#fff" stroke="#333" stroke-width="1"/>
+                <circle cx="-50" cy="-40" r="6" fill="#fff" stroke="#333" stroke-width="1"/>
+                <circle cx="70" cy="0" r="7" fill="#fff" stroke="#333" stroke-width="1"/>
+                <circle cx="-70" cy="0" r="7" fill="#fff" stroke="#333" stroke-width="1"/>
+            </g>
+            
+            <!-- النص الرئيسي -->
+            <text x="250" y="350" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="url(#textGrad)" filter="url(#dropShadow)">دوري الشهداء</text>
+            
+            <!-- النص الفرعي -->
+            <text x="250" y="385" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#fff" opacity="0.9">بطولة كرة القدم الرائدة</text>
+            
+            <!-- الزخارف الجانبية -->
+            <g fill="#fff" opacity="0.4">
+                <path d="M80,150 Q100,130 120,150 Q100,170 80,150" />
+                <path d="M380,150 Q400,130 420,150 Q400,170 380,150" />
+                <path d="M80,350 Q100,330 120,350 Q100,370 80,350" />
+                <path d="M380,350 Q400,330 420,350 Q400,370 380,350" />
+            </g>
+        </svg>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadImage('logo')">تحميل الشعار</button>
+    </div>
+
+    <!-- الصورة الثانية: لوحة إعلانية -->
+    <div class="image-container">
+        <h2 class="image-title">اللوحة الإعلانية - دوري الشهداء</h2>
+        
+        <svg width="700" height="1000" viewBox="0 0 700 1000" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- التدرجات -->
+                <linearGradient id="posterBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                    <stop offset="30%" style="stop-color:#764ba2;stop-opacity:1" />
+                    <stop offset="70%" style="stop-color:#f093fb;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="posterTrophy" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="posterFlame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FF8E53;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFD93D;stop-opacity:1" />
+                </linearGradient>
+                
+                <linearGradient id="posterText" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </linearGradient>
+                
+                <!-- الظلال -->
+                <filter id="posterShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="5" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.4"/>
+                </filter>
+            </defs>
+            
+            <!-- الخلفية الرئيسية -->
+            <rect width="700" height="1000" fill="url(#posterBg)"/>
+            
+            <!-- العناصر الزخرفية الخلفية -->
+            <g opacity="0.1">
+                <circle cx="120" cy="200" r="100" fill="#fff"/>
+                <circle cx="580" cy="250" r="80" fill="#fff"/>
+                <circle cx="150" cy="750" r="90" fill="#fff"/>
+                <circle cx="550" cy="800" r="70" fill="#fff"/>
+                <circle cx="350" cy="100" r="60" fill="#fff"/>
+                <circle cx="350" cy="900" r="50" fill="#fff"/>
+            </g>
+            
+            <!-- العنوان الرئيسي -->
+            <text x="350" y="150" font-family="Arial, sans-serif" font-size="64" font-weight="bold" text-anchor="middle" fill="url(#posterText)" filter="url(#posterShadow)">دوري الشهداء</text>
+            
+            <!-- العنوان الفرعي -->
+            <text x="350" y="200" font-family="Arial, sans-serif" font-size="32" text-anchor="middle" fill="#fff" opacity="0.9">بطولة كرة القدم الرائدة</text>
+            
+            <!-- الكأس الكبير -->
+            <g transform="translate(350, 500)">
+                <!-- قاعدة الكأس -->
+                <ellipse cx="0" cy="80" rx="50" ry="16" fill="url(#posterTrophy)" opacity="0.9"/>
+                
+                <!-- جسم الكأس -->
+                <path d="M-45,50 Q-45,15 0,15 Q45,15 45,50 L40,70 Q40,80 35,80 L-35,80 Q-40,80 -40,70 Z" fill="url(#posterTrophy)"/>
+                
+                <!-- مقابض الكأس -->
+                <path d="M45,35 Q65,20 65,40 Q65,60 45,50" fill="none" stroke="url(#posterTrophy)" stroke-width="5"/>
+                <path d="M-45,35 Q-65,20 -65,40 Q-65,60 -45,50" fill="none" stroke="url(#posterTrophy)" stroke-width="5"/>
+                
+                <!-- أعلى الكأس -->
+                <rect x="-35" y="-15" width="70" height="30" rx="15" fill="url(#posterTrophy)"/>
+                
+                <!-- اللهب على الكأس -->
+                <g transform="translate(0, -30)">
+                    <path d="M-20,0 Q-25,-30 -15,-45 Q0,-50 15,-45 Q25,-30 20,0 Q15,10 0,0 Q-15,10 -20,0" fill="url(#posterFlame)" filter="url(#posterShadow)"/>
+                </g>
+                
+                <!-- النجوم الذهبية الكبيرة -->
+                <g fill="#FFD700" opacity="0.9">
+                    <polygon points="0,-120 5,-105 -5,-105" />
+                    <polygon points="85,-85 90,-70 -80,-70" />
+                    <polygon points="-85,-85 -80,-70 -90,-70" />
+                    <polygon points="110,0 115,15 -105,15" />
+                    <polygon points="-110,0 -105,15 -115,15" />
+                    <polygon points="85,85 90,100 -80,100" />
+                    <polygon points="-85,85 -80,100 -90,100" />
+                    <polygon points="0,120 5,135 -5,135" />
+                </g>
+            </g>
+            
+            <!-- كرات القدم الجانبية -->
+            <g transform="translate(150, 650)">
+                <circle cx="0" cy="0" r="40" fill="#fff" stroke="#333" stroke-width="3"/>
+                <path d="M-40,0 Q-20,-20 0,0 Q20,-20 40,0 Q20,20 0,0 Q-20,20 -40,0" stroke="#333" stroke-width="3" fill="none"/>
+                <path d="M0,-40 Q-20,-20 0,0 Q20,-20 0,40 Q-20,20 0,0 Q20,20 0,-40" stroke="#333" stroke-width="3" fill="none"/>
+            </g>
+            
+            <g transform="translate(550, 650)">
+                <circle cx="0" cy="0" r="35" fill="#fff" stroke="#333" stroke-width="3"/>
+                <path d="M-35,0 Q-17,-17 0,0 Q17,-17 35,0 Q17,17 0,0 Q-17,17 -35,0" stroke="#333" stroke-width="3" fill="none"/>
+                <path d="M0,-35 Q-17,-17 0,0 Q17,-17 0,35 Q-17,17 0,0 Q17,17 0,-35" stroke="#333" stroke-width="3" fill="none"/>
+            </g>
+            
+            <!-- النص التوضيحي -->
+            <text x="350" y="750" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#fff" opacity="0.9">انضم إلى أفضل بطولة كرة قدم</text>
+            <text x="350" y="790" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#fff" opacity="0.8">8 فرق تنافس على اللقب</text>
+            
+            <!-- قائمة الفرق -->
+            <g transform="translate(350, 850)">
+                <text x="0" y="0" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#fff" opacity="0.8">المجد الرونة • شباب المحطة • إتحاد شديد</text>
+                <text x="0" y="30" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#fff" opacity="0.8">شباب الوادي • صقور القحيم • صقور وادي الحيد</text>
+                <text x="0" y="60" font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#fff" opacity="0.8">ملك الصين • إتحاد الحصين</text>
+            </g>
+            
+            <!-- الزخارف الجانبية -->
+            <g fill="#fff" opacity="0.3">
+                <path d="M80,300 Q110,270 140,300 Q110,330 80,300" />
+                <path d="M560,300 Q590,270 620,300 Q590,330 560,300" />
+                <path d="M80,700 Q110,670 140,700 Q110,730 80,700" />
+                <path d="M560,700 Q590,670 620,700 Q590,730 560,700" />
+            </g>
+            
+            <!-- الحدود الزخرفية -->
+            <rect x="30" y="30" width="640" height="940" fill="none" stroke="#fff" stroke-width="4" opacity="0.3" rx="25"/>
+            <rect x="60" y="60" width="580" height="880" fill="none" stroke="#fff" stroke-width="2" opacity="0.2" rx="20"/>
+        </svg>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadImage('poster')">تحميل اللوحة الإعلانية</button>
+    </div>
+
+    <script>
+        function downloadImage(type) {
+            const svg = document.querySelectorAll('svg')[type === 'logo' ? 0 : 1];
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            if (type === 'logo') {
+                canvas.width = 1000;
+                canvas.height = 1000;
+            } else {
+                canvas.width = 1400;
+                canvas.height = 2000;
+            }
+            
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+                const link = document.createElement('a');
+                link.download = type === 'logo' ? 'شعار_دوري_الشهداء_احترافي.png' : 'لوحة_إعلانية_دوري_الشهداء_احترافية.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
+        }
+    </script>
+</body>
+</html>

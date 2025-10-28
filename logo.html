@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شعار دوري الشهداء</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .logo-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .logo-title {
+            color: #333;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <h2 class="logo-title">شعار دوري الشهداء</h2>
+        
+        <!-- الشعار الرئيسي -->
+        <svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- الخلفية الدائرية -->
+            <defs>
+                <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                </radialGradient>
+                <linearGradient id="trophyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="flameGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FF8E53;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#FFD93D;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            
+            <!-- الدائرة الخارجية -->
+            <circle cx="200" cy="200" r="190" fill="url(#bgGradient)" stroke="#fff" stroke-width="8"/>
+            
+            <!-- الدائرة الداخلية -->
+            <circle cx="200" cy="200" r="160" fill="none" stroke="#fff" stroke-width="3" opacity="0.3"/>
+            
+            <!-- الكأس الذهبي -->
+            <g transform="translate(200, 200)">
+                <!-- قاعدة الكأس -->
+                <ellipse cx="0" cy="40" rx="25" ry="8" fill="url(#trophyGradient)" opacity="0.8"/>
+                <!-- جسم الكأس -->
+                <path d="M-20,20 Q-20,0 0,0 Q20,0 20,20 L15,35 Q15,40 10,40 L-10,40 Q-15,40 -15,35 Z" fill="url(#trophyGradient)"/>
+                <!-- مقبض الكأس -->
+                <path d="M20,15 Q30,10 30,20 Q30,30 20,25" fill="none" stroke="url(#trophyGradient)" stroke-width="3"/>
+                <path d="M-20,15 Q-30,10 -30,20 Q-30,30 -20,25" fill="none" stroke="url(#trophyGradient)" stroke-width="3"/>
+                <!-- أعلى الكأس -->
+                <rect x="-15" y="-5" width="30" height="10" rx="5" fill="url(#trophyGradient)"/>
+                <!-- النجوم حول الكأس -->
+                <g fill="#FFD700">
+                    <polygon points="0,-60 2,-55 -2,-55" />
+                    <polygon points="40,-40 42,-35 38,-35" />
+                    <polygon points="-40,-40 -38,-35 -42,-35" />
+                    <polygon points="50,0 52,5 48,5" />
+                    <polygon points="-50,0 -48,5 -52,5" />
+                    <polygon points="40,40 42,45 38,45" />
+                    <polygon points="-40,40 -38,45 -42,45" />
+                    <polygon points="0,60 2,65 -2,65" />
+                </g>
+            </g>
+            
+            <!-- النص العربي -->
+            <text x="200" y="280" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">دوري الشهداء</text>
+            <text x="200" y="310" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#fff" opacity="0.9">بطولة كرة القدم</text>
+            
+            <!-- الزخارف الجانبية -->
+            <g fill="#fff" opacity="0.6">
+                <!-- زخارف عربية -->
+                <path d="M50,100 Q60,90 70,100 Q60,110 50,100" />
+                <path d="M350,100 Q340,90 330,100 Q340,110 350,100" />
+                <path d="M50,300 Q60,290 70,300 Q60,310 50,300" />
+                <path d="M350,300 Q340,290 330,300 Q340,310 350,300" />
+            </g>
+        </svg>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadSVG()">تحميل الشعار</button>
+    </div>
+
+    <script>
+        function downloadSVG() {
+            const svg = document.querySelector('svg');
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            
+            canvas.width = 800;
+            canvas.height = 800;
+            
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+                const link = document.createElement('a');
+                link.download = 'شعار_دوري_الشهداء.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
+        }
+    </script>
+</body>
+</html>

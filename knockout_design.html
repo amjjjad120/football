@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصميم خروج المغلوب - دوري الشهداء</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .design-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 90%;
+        }
+        
+        .design-title {
+            color: #333;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .knockout-design {
+            position: relative;
+            width: 900px;
+            height: 700px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .title-section {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+        }
+        
+        .main-title {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .sub-title {
+            font-size: 20px;
+            opacity: 0.9;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .match-container {
+            position: absolute;
+            top: 120px;
+            left: 50px;
+            width: 350px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid #DC143C;
+        }
+        
+        .match-container:nth-child(3) {
+            top: 120px;
+            right: 50px;
+            left: auto;
+        }
+        
+        .match-container:nth-child(4) {
+            top: 350px;
+            left: 50px;
+        }
+        
+        .match-container:nth-child(5) {
+            top: 350px;
+            right: 50px;
+            left: auto;
+        }
+        
+        .match-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #DC143C;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .team-vs-team {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .team-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+        }
+        
+        .vs-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #DC143C;
+            margin: 0 15px;
+        }
+        
+        .match-date {
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .trophy-section {
+            position: absolute;
+            top: 200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 6px solid white;
+        }
+        
+        .trophy-icon {
+            font-size: 50px;
+            color: #FF8C00;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .decorative-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            color: #FFD700;
+            font-size: 20px;
+            animation: twinkle 2s infinite;
+        }
+        
+        .star:nth-child(1) { top: 80px; left: 50px; }
+        .star:nth-child(2) { top: 120px; right: 80px; }
+        .star:nth-child(3) { top: 300px; left: 30px; }
+        .star:nth-child(4) { top: 400px; right: 50px; }
+        .star:nth-child(5) { bottom: 100px; left: 80px; }
+        .star:nth-child(6) { bottom: 80px; right: 30px; }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .border-decoration {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        
+        .border-decoration::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+        
+        .bottom-text {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: white;
+        }
+        
+        .bottom-text h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .bottom-text p {
+            font-size: 16px;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- تصميم خروج المغلوب -->
+    <div class="design-container">
+        <h2 class="design-title">تصميم خروج المغلوب - دوري الشهداء</h2>
+        
+        <div class="knockout-design">
+            <!-- العناصر الزخرفية -->
+            <div class="decorative-elements">
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+                <div class="star">★</div>
+            </div>
+            
+            <!-- الحدود الزخرفية -->
+            <div class="border-decoration"></div>
+            
+            <!-- العنوان الرئيسي -->
+            <div class="title-section">
+                <h1 class="main-title">خروج المغلوب</h1>
+                <p class="sub-title">دوري الشهداء - المرحلة التالية</p>
+            </div>
+            
+            <!-- المباراة الأولى -->
+            <div class="match-container">
+                <div class="match-title">المباراة الأولى</div>
+                <div class="team-vs-team">
+                    <div class="team">
+                        <div class="team-icon">👥</div>
+                        <div class="team-name">شباب المحطة</div>
+                    </div>
+                    <div class="vs-text">VS</div>
+                    <div class="team">
+                        <div class="team-icon">🏆</div>
+                        <div class="team-name">المجد الرونة</div>
+                    </div>
+                </div>
+                <div class="match-date">الجمعة 27 ديسمبر - 20:00</div>
+            </div>
+            
+            <!-- المباراة الثانية -->
+            <div class="match-container">
+                <div class="match-title">المباراة الثانية</div>
+                <div class="team-vs-team">
+                    <div class="team">
+                        <div class="team-icon">🤝</div>
+                        <div class="team-name">إتحاد شديد</div>
+                    </div>
+                    <div class="vs-text">VS</div>
+                    <div class="team">
+                        <div class="team-icon">🌳</div>
+                        <div class="team-name">شباب الوادي</div>
+                    </div>
+                </div>
+                <div class="match-date">السبت 28 ديسمبر - 19:30</div>
+            </div>
+            
+            <!-- الكأس في الوسط -->
+            <div class="trophy-section">
+                <div class="trophy-icon">🏆</div>
+            </div>
+            
+            <!-- النص السفلي -->
+            <div class="bottom-text">
+                <h3>تحديد المتأهلين للنهائي</h3>
+                <p>أقوى المباريات في دوري الشهداء</p>
+            </div>
+        </div>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadKnockoutDesign()">تحميل تصميم خروج المغلوب</button>
+    </div>
+
+    <!-- تصميم مبسط للمباريات -->
+    <div class="design-container">
+        <h2 class="design-title">تصميم مبسط للمباريات</h2>
+        
+        <div style="position: relative; width: 800px; height: 500px; margin: 0 auto; background: linear-gradient(135deg, #2c3e50, #34495e); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+            <!-- العنوان -->
+            <div style="position: absolute; top: 30px; left: 50%; transform: translateX(-50%); text-align: center; color: white;">
+                <h2 style="font-size: 36px; margin-bottom: 10px; color: #DC143C; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">خروج المغلوب</h2>
+                <p style="font-size: 18px; opacity: 0.9; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">دوري الشهداء</p>
+            </div>
+            
+            <!-- المباراة الأولى -->
+            <div style="position: absolute; top: 120px; left: 50px; width: 300px; height: 150px; background: rgba(255,255,255,0.95); border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); border: 3px solid #DC143C;">
+                <div style="font-size: 16px; font-weight: bold; color: #DC143C; margin-bottom: 15px; text-align: center;">المباراة الأولى</div>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="text-align: center; flex: 1;">
+                        <div style="font-size: 24px; margin-bottom: 5px;">👥</div>
+                        <div style="font-size: 14px; font-weight: bold; color: #333;">شباب المحطة</div>
+                    </div>
+                    <div style="font-size: 18px; font-weight: bold; color: #DC143C; margin: 0 15px;">VS</div>
+                    <div style="text-align: center; flex: 1;">
+                        <div style="font-size: 24px; margin-bottom: 5px;">🏆</div>
+                        <div style="font-size: 14px; font-weight: bold; color: #333;">المجد الرونة</div>
+                    </div>
+                </div>
+                <div style="text-align: center; color: #666; font-size: 12px; margin-top: 10px;">الجمعة 27 ديسمبر - 20:00</div>
+            </div>
+            
+            <!-- المباراة الثانية -->
+            <div style="position: absolute; top: 120px; right: 50px; width: 300px; height: 150px; background: rgba(255,255,255,0.95); border-radius: 15px; padding: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); border: 3px solid #DC143C;">
+                <div style="font-size: 16px; font-weight: bold; color: #DC143C; margin-bottom: 15px; text-align: center;">المباراة الثانية</div>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div style="text-align: center; flex: 1;">
+                        <div style="font-size: 24px; margin-bottom: 5px;">🤝</div>
+                        <div style="font-size: 14px; font-weight: bold; color: #333;">إتحاد شديد</div>
+                    </div>
+                    <div style="font-size: 18px; font-weight: bold; color: #DC143C; margin: 0 15px;">VS</div>
+                    <div style="text-align: center; flex: 1;">
+                        <div style="font-size: 24px; margin-bottom: 5px;">🌳</div>
+                        <div style="font-size: 14px; font-weight: bold; color: #333;">شباب الوادي</div>
+                    </div>
+                </div>
+                <div style="text-align: center; color: #666; font-size: 12px; margin-top: 10px;">السبت 28 ديسمبر - 19:30</div>
+            </div>
+            
+            <!-- الكأس في الوسط -->
+            <div style="position: absolute; top: 200px; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; background: linear-gradient(135deg, #FFD700, #FFA500); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 4px solid white;">
+                <div style="font-size: 40px; color: #FF8C00;">🏆</div>
+            </div>
+            
+            <!-- النص السفلي -->
+            <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); text-align: center; color: white;">
+                <h3 style="font-size: 20px; margin-bottom: 5px; text-shadow: 2px 2px 4px rgba(0,0,0,0.8);">تحديد المتأهلين للنهائي</h3>
+                <p style="font-size: 14px; opacity: 0.9; text-shadow: 1px 1px 2px rgba(0,0,0,0.8);">أقوى المباريات في دوري الشهداء</p>
+            </div>
+            
+            <!-- الزخارف -->
+            <div style="position: absolute; top: 20px; left: 20px; color: #DC143C; font-size: 20px;">★</div>
+            <div style="position: absolute; top: 20px; right: 20px; color: #DC143C; font-size: 20px;">★</div>
+            <div style="position: absolute; bottom: 20px; left: 20px; color: #DC143C; font-size: 20px;">★</div>
+            <div style="position: absolute; bottom: 20px; right: 20px; color: #DC143C; font-size: 20px;">★</div>
+        </div>
+        
+        <br><br>
+        <button class="download-btn" onclick="downloadSimpleDesign()">تحميل التصميم المبسط</button>
+    </div>
+
+    <script>
+        function downloadKnockoutDesign() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 1800;
+            canvas.height = 1400;
+            
+            // رسم الخلفية
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(0.5, '#764ba2');
+            gradient.addColorStop(1, '#f093fb');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // إضافة النص الرئيسي
+            ctx.fillStyle = '#FFD700';
+            ctx.font = 'bold 84px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('خروج المغلوب', canvas.width/2, 120);
+            
+            ctx.fillStyle = 'white';
+            ctx.font = '40px Arial';
+            ctx.fillText('دوري الشهداء - المرحلة التالية', canvas.width/2, 180);
+            
+            // رسم المباريات
+            drawMatch(ctx, canvas.width/4, 300, 'شباب المحطة', 'المجد الرونة', 'المباراة الأولى', 'الجمعة 27 ديسمبر - 20:00');
+            drawMatch(ctx, 3*canvas.width/4, 300, 'إتحاد شديد', 'شباب الوادي', 'المباراة الثانية', 'السبت 28 ديسمبر - 19:30');
+            
+            // رسم الكأس
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(canvas.width/2, 500, 120, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#FF8C00';
+            ctx.font = '100px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🏆', canvas.width/2, 550);
+            
+            // النص السفلي
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 48px Arial';
+            ctx.fillText('تحديد المتأهلين للنهائي', canvas.width/2, canvas.height - 100);
+            
+            ctx.font = '32px Arial';
+            ctx.fillText('أقوى المباريات في دوري الشهداء', canvas.width/2, canvas.height - 50);
+            
+            // حفظ الصورة
+            const link = document.createElement('a');
+            link.download = 'تصميم_خروج_المغلوب_دوري_الشهداء.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        function drawMatch(ctx, x, y, team1, team2, title, date) {
+            // رسم إطار المباراة
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.fillRect(x - 175, y - 100, 350, 200);
+            
+            ctx.strokeStyle = '#DC143C';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(x - 175, y - 100, 350, 200);
+            
+            // العنوان
+            ctx.fillStyle = '#DC143C';
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(title, x, y - 50);
+            
+            // الفريق الأول
+            ctx.fillStyle = '#333';
+            ctx.font = '28px Arial';
+            ctx.fillText(team1, x - 100, y + 20);
+            
+            // VS
+            ctx.fillStyle = '#DC143C';
+            ctx.font = 'bold 40px Arial';
+            ctx.fillText('VS', x, y + 20);
+            
+            // الفريق الثاني
+            ctx.fillStyle = '#333';
+            ctx.font = '28px Arial';
+            ctx.fillText(team2, x + 100, y + 20);
+            
+            // التاريخ
+            ctx.fillStyle = '#666';
+            ctx.font = '24px Arial';
+            ctx.fillText(date, x, y + 60);
+        }
+        
+        function downloadSimpleDesign() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 1600;
+            canvas.height = 1000;
+            
+            // رسم الخلفية
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#2c3e50');
+            gradient.addColorStop(1, '#34495e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // العنوان
+            ctx.fillStyle = '#DC143C';
+            ctx.font = 'bold 72px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('خروج المغلوب', canvas.width/2, 100);
+            
+            ctx.fillStyle = 'white';
+            ctx.font = '36px Arial';
+            ctx.fillText('دوري الشهداء', canvas.width/2, 150);
+            
+            // رسم المباريات
+            drawMatch(ctx, canvas.width/4, 400, 'شباب المحطة', 'المجد الرونة', 'المباراة الأولى', 'الجمعة 27 ديسمبر - 20:00');
+            drawMatch(ctx, 3*canvas.width/4, 400, 'إتحاد شديد', 'شباب الوادي', 'المباراة الثانية', 'السبت 28 ديسمبر - 19:30');
+            
+            // رسم الكأس
+            ctx.fillStyle = '#FFD700';
+            ctx.beginPath();
+            ctx.arc(canvas.width/2, 500, 100, 0, 2 * Math.PI);
+            ctx.fill();
+            
+            ctx.fillStyle = '#FF8C00';
+            ctx.font = '80px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('🏆', canvas.width/2, 540);
+            
+            // النص السفلي
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 40px Arial';
+            ctx.fillText('تحديد المتأهلين للنهائي', canvas.width/2, canvas.height - 100);
+            
+            ctx.font = '28px Arial';
+            ctx.fillText('أقوى المباريات في دوري الشهداء', canvas.width/2, canvas.height - 50);
+            
+            // حفظ الصورة
+            const link = document.createElement('a');
+            link.download = 'تصميم_مبسط_خروج_المغلوب_دوري_الشهداء.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+    </script>
+</body>
+</html>
+
+
